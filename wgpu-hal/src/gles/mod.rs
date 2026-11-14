@@ -141,7 +141,13 @@ pub struct Api;
 
 //Note: we can support more samplers if not every one of them is used at a time,
 // but it probably doesn't worth it.
-const MAX_TEXTURE_SLOTS: usize = 16;
+// A pipeline layout numbers its textures across its stages, one texture unit
+// each, so it may take up to GLES 3.0's (and WebGL 2's) least
+// `MAX_COMBINED_TEXTURE_IMAGE_UNITS`, while each stage samples at most
+// `MAX_TEXTURES_PER_STAGE` of them (its least `MAX_TEXTURE_IMAGE_UNITS` and
+// `MAX_VERTEX_TEXTURE_IMAGE_UNITS`).
+const MAX_TEXTURE_SLOTS: usize = 32;
+const MAX_TEXTURES_PER_STAGE: usize = 16;
 const MAX_SAMPLERS: usize = 16;
 const MAX_VERTEX_ATTRIBUTES: usize = 16;
 const ZERO_BUFFER_SIZE: usize = 256 << 10;

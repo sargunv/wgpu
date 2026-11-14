@@ -1209,6 +1209,20 @@ impl super::Queue {
                             0,
                         )
                     };
+                    // A depth-stencil renderbuffer is detached as a
+                    // renderbuffer too: Android's GLES emulator, under
+                    // Chrome's validating decoder, keeps its stencil half
+                    // attached through a texture detach, and a depth-only
+                    // pass after it is FRAMEBUFFER_UNSUPPORTED (depth and
+                    // stencil attachments must be one image).
+                    unsafe {
+                        gl.framebuffer_renderbuffer(
+                            glow::DRAW_FRAMEBUFFER,
+                            glow::DEPTH_STENCIL_ATTACHMENT,
+                            glow::RENDERBUFFER,
+                            None,
+                        )
+                    };
                     for i in 0..self.shared.limits.max_color_attachments {
                         let target = glow::COLOR_ATTACHMENT0 + i;
                         unsafe {
