@@ -3613,7 +3613,12 @@ impl<'a, W: fmt::Write> super::Writer<'a, W> {
     pub(super) fn write_literal(&mut self, literal: crate::Literal) -> BackendResult {
         match literal {
             crate::Literal::F64(value) => write!(self.out, "{value:?}L")?,
-            crate::Literal::F32(value) => write!(self.out, "{value:?}")?,
+            // Suffixed, so it is a `float`. An unsuffixed literal has no type
+            // of its own, and DXC evaluates an expression of nothing else
+            // (`c ? 0.5 : 0.0`, or a componentwise select of splats) as
+            // `double`: a device without doubles then refuses the pipeline,
+            // and a `dot` of such vectors fails validation (`dot4.f64`).
+            crate::Literal::F32(value) => write!(self.out, "{value:?}f")?,
             crate::Literal::F16(value) => write!(self.out, "{value:?}h")?,
             crate::Literal::U16(value) => write!(self.out, "uint16_t({value})")?,
             crate::Literal::I16(value) => write!(self.out, "int16_t({value})")?,

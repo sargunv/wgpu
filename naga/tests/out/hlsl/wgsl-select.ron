@@ -2,6 +2,10 @@
     vertex:[
     ],
     fragment:[
+        (
+            entry_point:"literals",
+            target_profile:"ps_5_1",
+        ),
     ],
     compute:[
         (

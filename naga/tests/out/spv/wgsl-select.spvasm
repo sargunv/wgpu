@@ -1,47 +1,83 @@
 ; SPIR-V
 ; Version: 1.1
 ; Generator: rspirv
-; Bound: 36
+; Bound: 63
 OpCapability Shader
 %1 = OpExtInstImport "GLSL.std.450"
 OpMemoryModel Logical GLSL450
-OpEntryPoint GLCompute %8 "main"
-OpExecutionMode %8 LocalSize 1 1 1
+OpEntryPoint GLCompute %9 "main"
+OpEntryPoint Fragment %46 "literals" %38 %41 %44
+OpExecutionMode %9 LocalSize 1 1 1
+OpExecutionMode %46 OriginUpperLeft
+OpDecorate %38 Location 0
+OpDecorate %41 Location 1
+OpDecorate %44 Location 0
 %2 = OpTypeVoid
 %4 = OpTypeFloat 32
 %3 = OpTypeVector %4 2
-%6 = OpTypeInt 32 1
-%5 = OpTypeVector %6 2
-%9 = OpTypeFunction %2
-%10 = OpConstant  %4  1
-%11 = OpConstant  %6  1
-%12 = OpConstant  %6  2
-%13 = OpConstantComposite  %5  %11 %12
-%14 = OpConstant  %4  0
-%15 = OpConstantComposite  %3  %10 %14
-%16 = OpConstantComposite  %3  %14 %10
-%18 = OpTypePointer Function %5
-%20 = OpTypePointer Function %3
-%21 = OpConstantNull  %3
-%23 = OpTypePointer Function %6
-%25 = OpTypeInt 32 0
-%24 = OpConstant  %25  0
-%28 = OpConstant  %25  1
-%31 = OpTypeBool
-%34 = OpTypeVector %31 2
-%8 = OpFunction  %2  None %9
-%7 = OpLabel
-%17 = OpVariable  %18  Function %13
-%19 = OpVariable  %20  Function %21
-OpBranch %22
-%22 = OpLabel
-%26 = OpAccessChain  %23  %17 %24
-%27 = OpLoad  %6  %26
-%29 = OpAccessChain  %23  %17 %28
-%30 = OpLoad  %6  %29
-%32 = OpSLessThan  %31  %27 %30
-%35 = OpCompositeConstruct  %34  %32 %32
-%33 = OpSelect  %3  %35 %16 %15
-OpStore %19 %33
+%5 = OpTypeVector %4 4
+%7 = OpTypeInt 32 1
+%6 = OpTypeVector %7 2
+%10 = OpTypeFunction %2
+%11 = OpConstant  %4  1
+%12 = OpConstant  %7  1
+%13 = OpConstant  %7  2
+%14 = OpConstantComposite  %6  %12 %13
+%15 = OpConstant  %4  0
+%16 = OpConstantComposite  %3  %11 %15
+%17 = OpConstantComposite  %3  %15 %11
+%19 = OpTypePointer Function %6
+%21 = OpTypePointer Function %3
+%22 = OpConstantNull  %3
+%24 = OpTypePointer Function %7
+%26 = OpTypeInt 32 0
+%25 = OpConstant  %26  0
+%29 = OpConstant  %26  1
+%32 = OpTypeBool
+%35 = OpTypeVector %32 2
+%39 = OpTypePointer Input %5
+%38 = OpVariable  %39  Input
+%42 = OpTypePointer Input %4
+%41 = OpVariable  %42  Input
+%45 = OpTypePointer Output %5
+%44 = OpVariable  %45  Output
+%47 = OpConstantComposite  %5  %15 %15 %15 %15
+%48 = OpConstantComposite  %5  %11 %11 %11 %11
+%49 = OpConstantComposite  %3  %15 %15
+%50 = OpConstant  %4  0.5
+%51 = OpConstantComposite  %3  %50 %50
+%54 = OpTypeVector %32 4
+%9 = OpFunction  %2  None %10
+%8 = OpLabel
+%18 = OpVariable  %19  Function %14
+%20 = OpVariable  %21  Function %22
+OpBranch %23
+%23 = OpLabel
+%27 = OpAccessChain  %24  %18 %25
+%28 = OpLoad  %7  %27
+%30 = OpAccessChain  %24  %18 %29
+%31 = OpLoad  %7  %30
+%33 = OpSLessThan  %32  %28 %31
+%36 = OpCompositeConstruct  %35  %33 %33
+%34 = OpSelect  %3  %36 %17 %16
+OpStore %20 %34
+OpReturn
+OpFunctionEnd
+%46 = OpFunction  %2  None %10
+%37 = OpLabel
+%40 = OpLoad  %5  %38
+%43 = OpLoad  %4  %41
+OpBranch %52
+%52 = OpLabel
+%53 = OpCompositeConstruct  %5  %43 %43 %43 %43
+%55 = OpFOrdLessThanEqual  %54  %40 %53
+%56 = OpSelect  %5  %55 %48 %47
+%57 = OpDot  %4  %56 %48
+%58 = OpVectorShuffle  %3  %40 %40 0 1
+%59 = OpCompositeConstruct  %3  %43 %43
+%60 = OpFOrdGreaterThanEqual  %35  %58 %59
+%61 = OpSelect  %3  %60 %51 %49
+%62 = OpCompositeConstruct  %5  %57 %61 %11
+OpStore %44 %62
 OpReturn
 OpFunctionEnd

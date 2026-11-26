@@ -39,3 +39,12 @@ fn main() {
     var x0 = vec2(1, 2);
     var i1: vec2<f32> = select(vec2<f32>(1., 0.), vec2<f32>(0., 1.), (x0.x < x0.y));
 }
+
+// In HLSL, a componentwise select of float literals is `float`, not
+// `double`, and so is a `dot` of it (DXIL has no `dot` of doubles).
+@fragment
+fn literals(@location(0) labels: vec4<f32>, @location(1) x: f32) -> @location(0) vec4<f32> {
+    let n = dot(select(vec4(0.0), vec4(1.0), labels <= vec4(x)), vec4(1.0));
+    let edge = select(vec2(0.0), vec2(0.5), labels.xy >= vec2(x));
+    return vec4(n, edge, 1.0);
+}
