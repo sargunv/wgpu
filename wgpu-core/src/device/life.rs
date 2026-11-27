@@ -151,7 +151,9 @@ impl WaitIdleError {
             &WaitIdleError::WrongSubmissionIndex(a, b) => {
                 Some(wgt::PollError::WrongSubmissionIndex(a, b))
             }
-            _ => None,
+            // Every device error a poll meets came through `Device::handle_hal_error`,
+            // which lost the device.
+            WaitIdleError::Device(_) => Some(wgt::PollError::DeviceLost),
         }
     }
 }

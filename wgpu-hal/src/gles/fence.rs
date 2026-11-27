@@ -167,7 +167,10 @@ impl Fence {
 
         let signalled = match status {
             glow::ALREADY_SIGNALED | glow::CONDITION_SATISFIED => true,
-            glow::TIMEOUT_EXPIRED | glow::WAIT_FAILED => false,
+            glow::TIMEOUT_EXPIRED => false,
+            // The sync is valid and the flags are, so the wait failed with the context:
+            // reporting it as a timeout would have a caller wait again forever.
+            glow::WAIT_FAILED => return Err(crate::DeviceError::Lost),
             _ => {
                 log::warn!("Unexpected result from client_wait_sync: {status}");
                 false
